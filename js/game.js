@@ -54,6 +54,7 @@ function updatePlayer(state, input, dt) {
 
 let wasInteractPressed = false;
 let wasFrictionKeyPressed = false;
+let wasPausePressed = false;
 
 /**
  * Toggles between high-friction and zero-friction room states with KeyF.
@@ -221,6 +222,7 @@ function updateEnergy(state, dt) {
       s.active = false;
       s.aligned = false;
     });
+    state.screen = 'gameOver';
   }
 }
 
@@ -255,6 +257,43 @@ function updateParticleTrails(state, dt) {
  * Main game logic update step.
  */
 export function update(state, input, dt) {
+  const pausePressed = input.keys.has('KeyP') || input.keys.has('Escape');
+  if (pausePressed && !wasPausePressed) {
+    if (state.screen === 'playing') {
+      state.screen = 'paused';
+    } else if (state.screen === 'paused') {
+      state.screen = 'playing';
+    }
+  }
+  wasPausePressed = pausePressed;
+
+  if (input.keys.has('KeyR') && (state.screen === 'playing' || state.screen === 'paused' || state.screen === 'gameOver')) {
+    loadLevel(state, state.currentLevel);
+    state.screen = 'playing';
+    return;
+  }
+
+  if (state.screen === 'menu') {
+    if (input.keys.has('Digit2')) {
+      loadLevel(state, 2);
+      state.screen = 'playing';
+    } else if (input.keys.has('Enter') || input.keys.has('Space') || input.keys.has('Digit1') || input.mouse.clicked) {
+      input.mouse.clicked = false;
+      loadLevel(state, 1);
+      state.screen = 'playing';
+    }
+    return;
+  }
+
+  if (state.screen === 'gameOver') {
+    if (input.keys.has('Enter') || input.mouse.clicked) {
+      input.mouse.clicked = false;
+      loadLevel(state, state.currentLevel);
+      state.screen = 'playing';
+    }
+    return;
+  }
+
   if (state.screen === 'levelComplete') {
     if (input.keys.has('Enter') || input.mouse.clicked) {
       input.mouse.clicked = false;

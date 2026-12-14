@@ -71,7 +71,7 @@ export function loadLevel(state, levelId) {
  */
 export function createInitialState() {
   const state = {
-    screen: 'playing', // 'menu' | 'playing' | 'paused' | 'levelComplete' | 'gameOver'
+    screen: 'menu', // 'menu' | 'playing' | 'paused' | 'levelComplete' | 'gameOver'
     currentLevel: 1,
     frictionMode: 'high',
     isRunning: false,

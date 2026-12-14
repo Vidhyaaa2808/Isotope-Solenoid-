@@ -171,8 +171,64 @@ function drawParticleTrails(ctx, particleTrails) {
     ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.CHAMBER_PADDING + 24);
   }
 
-  // Level Complete overlay (Phase 14 Level 1 -> Level 2 progression)
-  if (state.screen === 'levelComplete') {
+  // Screen overlays (Menu, Paused, Game Over, Level Complete)
+  if (state.screen === 'menu') {
+    ctx.fillStyle = 'rgba(7, 11, 18, 0.86)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.COLORS.ACCENT_CYAN;
+    ctx.font = 'bold 42px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(CONFIG.TITLE, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 60);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Pulse magnetic plungers in sequence before half-life energy decays.',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y - 14
+    );
+
+    ctx.fillStyle = CONFIG.SEQUENCE.TARGET_COLOR;
+    ctx.font = 'bold 18px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Press [Enter] or Click to Start Level 1  |  Press [2] for Level 2',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y + 36
+    );
+  } else if (state.screen === 'paused') {
+    ctx.fillStyle = 'rgba(7, 11, 18, 0.72)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.COLORS.ACCENT_CYAN;
+    ctx.font = 'bold 36px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText('PAUSED', CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 16);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Press [P] or [Esc] to Resume  |  Press [R] to Restart',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y + 24
+    );
+  } else if (state.screen === 'gameOver') {
+    ctx.fillStyle = 'rgba(20, 6, 10, 0.82)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.SEQUENCE.FAIL_COLOR;
+    ctx.font = 'bold 38px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText('CONTAINMENT FAILURE — ENERGY DEPLETED', CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 20);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Press [R], [Enter], or Click to Restart Level',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y + 24
+    );
+  } else if (state.screen === 'levelComplete') {
     ctx.fillStyle = 'rgba(7, 11, 18, 0.78)';
     ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
 
@@ -485,8 +541,64 @@ export function render(ctx, state) {
   drawPlayer(ctx, state.player, timeSeconds);
   drawHUD(ctx, state);
 
-  // Level Complete overlay (Phase 14 Level 1 -> Level 2 progression)
-  if (state.screen === 'levelComplete') {
+  // Screen overlays (Menu, Paused, Game Over, Level Complete)
+  if (state.screen === 'menu') {
+    ctx.fillStyle = 'rgba(7, 11, 18, 0.86)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.COLORS.ACCENT_CYAN;
+    ctx.font = 'bold 42px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(CONFIG.TITLE, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 60);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Pulse magnetic plungers in sequence before half-life energy decays.',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y - 14
+    );
+
+    ctx.fillStyle = CONFIG.SEQUENCE.TARGET_COLOR;
+    ctx.font = 'bold 18px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Press [Enter] or Click to Start Level 1  |  Press [2] for Level 2',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y + 36
+    );
+  } else if (state.screen === 'paused') {
+    ctx.fillStyle = 'rgba(7, 11, 18, 0.72)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.COLORS.ACCENT_CYAN;
+    ctx.font = 'bold 36px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText('PAUSED', CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 16);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Press [P] or [Esc] to Resume  |  Press [R] to Restart',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y + 24
+    );
+  } else if (state.screen === 'gameOver') {
+    ctx.fillStyle = 'rgba(20, 6, 10, 0.82)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.SEQUENCE.FAIL_COLOR;
+    ctx.font = 'bold 38px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText('CONTAINMENT FAILURE — ENERGY DEPLETED', CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 20);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(
+      'Press [R], [Enter], or Click to Restart Level',
+      CONFIG.LAB.RING_CENTER_X,
+      CONFIG.LAB.RING_CENTER_Y + 24
+    );
+  } else if (state.screen === 'levelComplete') {
     ctx.fillStyle = 'rgba(7, 11, 18, 0.78)';
     ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
 
