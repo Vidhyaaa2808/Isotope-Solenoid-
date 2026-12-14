@@ -192,7 +192,7 @@ function drawParticleTrails(ctx, particleTrails) {
     ctx.fillStyle = CONFIG.SEQUENCE.TARGET_COLOR;
     ctx.font = 'bold 18px "Segoe UI", system-ui, sans-serif';
     ctx.fillText(
-      'Press [Enter] or Click to Start Level 1  |  Press [2] for Level 2',
+      'Press [Enter] or Click to Start Level 1  |  Select Level: [1] [2] [3] [4] [5]',
       CONFIG.LAB.RING_CENTER_X,
       CONFIG.LAB.RING_CENTER_Y + 36
     );
@@ -570,7 +570,7 @@ export function render(ctx, state) {
     ctx.fillStyle = CONFIG.SEQUENCE.TARGET_COLOR;
     ctx.font = 'bold 18px "Segoe UI", system-ui, sans-serif';
     ctx.fillText(
-      'Press [Enter] or Click to Start Level 1  |  Press [2] for Level 2',
+      'Press [Enter] or Click to Start Level 1  |  Select Level: [1] [2] [3] [4] [5]',
       CONFIG.LAB.RING_CENTER_X,
       CONFIG.LAB.RING_CENTER_Y + 36
     );
