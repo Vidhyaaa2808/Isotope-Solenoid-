@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { loadLevel } from './state.js';
 
 /**
  * Updates player movement from keyboard input and enforces chamber boundaries.
@@ -253,6 +254,22 @@ function updateParticleTrails(state, dt) {
  * Main game logic update step.
  */
 export function update(state, input, dt) {
+  if (state.screen === 'levelComplete') {
+    if (input.keys.has('Enter') || input.mouse.clicked) {
+      input.mouse.clicked = false;
+      if (state.currentLevel === 1) {
+        loadLevel(state, 2);
+        state.screen = 'playing';
+      } else {
+        loadLevel(state, 1);
+        state.screen = 'playing';
+      }
+    }
+    return;
+  }
+
+  if (state.screen !== 'playing') return;
+
   updateFrictionToggle(state, input);
   updatePlayer(state, input, dt);
   updateSolenoids(state, input);

@@ -170,6 +170,25 @@ function drawParticleTrails(ctx, particleTrails) {
     ctx.textAlign = 'center';
     ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.CHAMBER_PADDING + 24);
   }
+
+  // Level Complete overlay (Phase 14 Level 1 -> Level 2 progression)
+  if (state.screen === 'levelComplete') {
+    ctx.fillStyle = 'rgba(7, 11, 18, 0.78)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.PIN_LOCK.UNLOCKED_COLOR;
+    ctx.font = 'bold 34px "Segoe UI", system-ui, sans-serif';
+    const title = state.currentLevel === 1 ? 'LEVEL 1 COMPLETE' : 'FINALE COMPLETE — CONTAINMENT SECURED!';
+    ctx.fillText(title, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 20);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    const prompt = state.currentLevel === 1
+      ? 'Press [Enter] or Click to launch Level 2: High-Pressure Finale'
+      : 'Press [Enter] or Click to replay from Level 1';
+    ctx.fillText(prompt, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y + 24);
+  }
 }
 
 /**
@@ -446,5 +465,24 @@ export function render(ctx, state) {
     ctx.font = '12px "Segoe UI", system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.CHAMBER_PADDING + 24);
+  }
+
+  // Level Complete overlay (Phase 14 Level 1 -> Level 2 progression)
+  if (state.screen === 'levelComplete') {
+    ctx.fillStyle = 'rgba(7, 11, 18, 0.78)';
+    ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = CONFIG.PIN_LOCK.UNLOCKED_COLOR;
+    ctx.font = 'bold 34px "Segoe UI", system-ui, sans-serif';
+    const title = state.currentLevel === 1 ? 'LEVEL 1 COMPLETE' : 'FINALE COMPLETE — CONTAINMENT SECURED!';
+    ctx.fillText(title, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y - 20);
+
+    ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+    ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+    const prompt = state.currentLevel === 1
+      ? 'Press [Enter] or Click to launch Level 2: High-Pressure Finale'
+      : 'Press [Enter] or Click to replay from Level 1';
+    ctx.fillText(prompt, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.RING_CENTER_Y + 24);
   }
 }
