@@ -134,6 +134,57 @@ function drawSolenoidMounts(ctx, mounts, timeSeconds) {
 }
 
 /**
+ * Draws mechanical pin-locks on the inner cyclotron ring.
+ */
+function drawPinLocks(ctx, pinLocks, solenoids) {
+  const { PIN_LOCK } = CONFIG;
+
+  pinLocks.forEach((lock) => {
+    const solenoid = solenoids.find((s) => s.id === lock.solenoidId);
+    if (solenoid && (lock.unlocked || lock.pulseFlash > 0)) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(solenoid.x, solenoid.y);
+      ctx.lineTo(lock.x, lock.y);
+      ctx.strokeStyle = PIN_LOCK.UNLOCKED_COLOR;
+      ctx.globalAlpha = 0.25 + lock.pulseFlash * 0.55;
+      ctx.lineWidth = 2 + lock.pulseFlash * 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(lock.x, lock.y);
+
+    if (lock.pulseFlash > 0) {
+      ctx.beginPath();
+      ctx.arc(0, 0, PIN_LOCK.RADIUS + 8 * lock.pulseFlash, 0, Math.PI * 2);
+      ctx.strokeStyle = PIN_LOCK.UNLOCKED_COLOR;
+      ctx.globalAlpha = lock.pulseFlash;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.beginPath();
+    ctx.rect(-PIN_LOCK.RADIUS, -PIN_LOCK.RADIUS, PIN_LOCK.RADIUS * 2, PIN_LOCK.RADIUS * 2);
+    ctx.fillStyle = lock.unlocked ? '#123828' : '#2a1f16';
+    ctx.fill();
+    ctx.strokeStyle = lock.unlocked ? PIN_LOCK.UNLOCKED_COLOR : PIN_LOCK.LOCKED_COLOR;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = lock.unlocked ? PIN_LOCK.UNLOCKED_COLOR : PIN_LOCK.LOCKED_COLOR;
+    ctx.font = 'bold 10px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lock.id, 0, 0);
+
+    ctx.restore();
+  });
+}
+
+/**
  * Draws functional solenoid rigs with active/inactive and selection states.
  */
 function drawSolenoids(ctx, solenoids, player, timeSeconds) {
@@ -283,6 +334,7 @@ export function render(ctx, state) {
   drawLabBackground(ctx);
   drawCyclotronRings(ctx, timeSeconds);
   drawSolenoidMounts(ctx, state.solenoidMounts, timeSeconds);
+  drawPinLocks(ctx, state.pinLocks, state.solenoids);
   drawSolenoids(ctx, state.solenoids, state.player, timeSeconds);
   drawPlayer(ctx, state.player, timeSeconds);
 

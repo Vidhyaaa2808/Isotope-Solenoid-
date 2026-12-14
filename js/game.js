@@ -111,6 +111,22 @@ function updatePlungers(state, dt) {
     s.aligned = s.active && Math.abs(s.plungerPos - ALIGN_TARGET) <= ALIGN_TOLERANCE;
     if (s.aligned && !wasAligned) {
       state.energy = Math.min(state.maxEnergy, state.energy + CONFIG.ENERGY.ALIGN_RECHARGE);
+      const lock = state.pinLocks.find((p) => p.solenoidId === s.id);
+      if (lock && !lock.unlocked) {
+        lock.unlocked = true;
+        lock.pulseFlash = 1;
+      }
+    }
+  }
+}
+
+/**
+ * Updates pin-lock visual flash timers.
+ */
+function updatePinLocks(state, dt) {
+  for (const lock of state.pinLocks) {
+    if (lock.pulseFlash > 0) {
+      lock.pulseFlash = Math.max(0, lock.pulseFlash - dt * 2.2);
     }
   }
 }
@@ -142,5 +158,6 @@ export function update(state, input, dt) {
   updatePlayer(state, input, dt);
   updateSolenoids(state, input);
   updatePlungers(state, dt);
+  updatePinLocks(state, dt);
   updateEnergy(state, dt);
 }

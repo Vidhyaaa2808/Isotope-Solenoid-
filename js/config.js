@@ -53,4 +53,9 @@ export const CONFIG = {
     ALIGN_RECHARGE: 8,
     LOW_THRESHOLD: 25,
   },
+  PIN_LOCK: {
+    RADIUS: 14,
+    LOCKED_COLOR: '#ff9f43',
+    UNLOCKED_COLOR: '#38ef7d',
+  },
 };

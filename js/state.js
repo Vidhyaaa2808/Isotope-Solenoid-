@@ -32,6 +32,12 @@ export function createInitialState() {
       { id: 'S4', x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, angle: Math.PI, active: false, selected: false, plungerPos: 0, plungerDir: 1, aligned: false },
     ],
     selectedSolenoidId: null,
+    pinLocks: [
+      { id: 'P1', solenoidId: 'S1', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y - 130, unlocked: false, pulseFlash: 0 },
+      { id: 'P2', solenoidId: 'S2', x: CONFIG.LAB.RING_CENTER_X + 130, y: CONFIG.LAB.RING_CENTER_Y, unlocked: false, pulseFlash: 0 },
+      { id: 'P3', solenoidId: 'S3', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 130, unlocked: false, pulseFlash: 0 },
+      { id: 'P4', solenoidId: 'S4', x: CONFIG.LAB.RING_CENTER_X - 130, y: CONFIG.LAB.RING_CENTER_Y, unlocked: false, pulseFlash: 0 },
+    ],
     energy: CONFIG.ENERGY.MAX,
     maxEnergy: CONFIG.ENERGY.MAX,
     halfLife: CONFIG.ENERGY.HALF_LIFE_SECONDS,
