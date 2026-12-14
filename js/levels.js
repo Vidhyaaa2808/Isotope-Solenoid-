@@ -38,6 +38,19 @@ export const LEVELS = {
     initialFriction: 'high',
     tutorialHint: 'OVERLOAD: Limited Energy (80%) • Synchronize 6 Solenoids in Sequence!',
   },
+  4: {
+    id: 4,
+    name: 'Particle Storm',
+    sequenceOrder: ['S1', 'S5', 'S2', 'S3', 'S6', 'S4'],
+    beatWindow: 4.2,
+    halfLife: 12,
+    initialEnergy: 85,
+    particleCount: 4,
+    particleSpeed: 1.25,
+    initialFriction: 'zero',
+    dynamicFrictionInterval: 6.0,
+    tutorialHint: 'STORM: Dynamic Friction Shifts • 4 Particle Trails • Align S1 → S5 → S2 → S3 → S6 → S4',
+  },
 };
 
 export const MOUNT_POSITIONS = {

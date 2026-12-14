@@ -8,6 +8,8 @@ export function loadLevel(state, levelId) {
   const level = LEVELS[levelId] || LEVELS[1];
   state.currentLevel = level.id;
   state.frictionMode = level.initialFriction;
+  state.frictionTimer = level.dynamicFrictionInterval || 0;
+  state.frictionInterval = level.dynamicFrictionInterval || 0;
   state.energy = level.initialEnergy !== undefined ? level.initialEnergy : CONFIG.ENERGY.MAX;
   state.maxEnergy = CONFIG.ENERGY.MAX;
   state.halfLife = level.halfLife;

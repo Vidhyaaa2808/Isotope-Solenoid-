@@ -60,12 +60,20 @@ let wasPausePressed = false;
 /**
  * Toggles between high-friction and zero-friction room states with KeyF.
  */
-function updateFrictionToggle(state, input) {
+function updateFrictionToggle(state, input, dt) {
   const pressed = input.keys.has('KeyF');
   if (pressed && !wasFrictionKeyPressed) {
     state.frictionMode = state.frictionMode === 'high' ? 'zero' : 'high';
   }
   wasFrictionKeyPressed = pressed;
+
+  if (state.frictionInterval > 0) {
+    state.frictionTimer -= dt;
+    if (state.frictionTimer <= 0) {
+      state.frictionTimer = state.frictionInterval;
+      state.frictionMode = state.frictionMode === 'high' ? 'zero' : 'high';
+    }
+  }
 }
 
 /**
@@ -281,7 +289,10 @@ export function update(state, input, dt) {
   }
 
   if (state.screen === 'menu') {
-    if (input.keys.has('Digit3')) {
+    if (input.keys.has('Digit4')) {
+      loadLevel(state, 4);
+      state.screen = 'playing';
+    } else if (input.keys.has('Digit3')) {
       loadLevel(state, 3);
       state.screen = 'playing';
     } else if (input.keys.has('Digit2')) {
@@ -308,7 +319,7 @@ export function update(state, input, dt) {
     if (input.keys.has('Enter') || input.mouse.clicked) {
       input.mouse.clicked = false;
       const nextLevel = state.currentLevel + 1;
-      loadLevel(state, nextLevel <= 3 ? nextLevel : 1);
+      loadLevel(state, nextLevel <= 4 ? nextLevel : 1);
       state.screen = 'playing';
     }
     return;
@@ -316,7 +327,7 @@ export function update(state, input, dt) {
 
   if (state.screen !== 'playing') return;
 
-  updateFrictionToggle(state, input);
+  updateFrictionToggle(state, input, dt);
   updatePlayer(state, input, dt);
   updateSolenoids(state, input);
   updatePlungers(state, dt);
