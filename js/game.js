@@ -144,15 +144,16 @@ function updatePlungers(state, dt) {
             lock.pulseFlash = 1;
           }
           sequence.index += 1;
-          sequence.timer = CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
+          sequence.timer = sequence.beatWindow || CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
           if (sequence.index >= sequence.order.length) {
             sequence.status = 'success';
+            state.screen = 'levelComplete';
           }
         } else {
           sequence.index = 0;
           sequence.status = 'failed';
           sequence.feedbackTimer = 1.2;
-          sequence.timer = CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
+          sequence.timer = sequence.beatWindow || CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
           state.pinLocks.forEach((p) => {
             p.unlocked = false;
           });

@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { LEVELS } from './levels.js';
 
 /**
  * Draws the futuristic scientific laboratory background and grid.
@@ -161,6 +162,13 @@ function drawParticleTrails(ctx, particleTrails) {
     ctx.strokeStyle = '#ffd6de';
     ctx.lineWidth = 2;
     ctx.stroke();
+  // Level tutorial / objective hint
+  const levelCfg = LEVELS[state.currentLevel];
+  if (levelCfg && levelCfg.tutorialHint) {
+    ctx.fillStyle = 'rgba(226, 236, 247, 0.78)';
+    ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.CHAMBER_PADDING + 24);
   }
 }
 
@@ -431,5 +439,12 @@ export function render(ctx, state) {
       seqX,
       seqY
     );
+  // Level tutorial / objective hint
+  const levelCfg = LEVELS[state.currentLevel];
+  if (levelCfg && levelCfg.tutorialHint) {
+    ctx.fillStyle = 'rgba(226, 236, 247, 0.78)';
+    ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.CHAMBER_PADDING + 24);
   }
 }

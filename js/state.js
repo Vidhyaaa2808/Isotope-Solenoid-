@@ -1,13 +1,79 @@
 import { CONFIG } from './config.js';
+import { LEVELS, MOUNT_POSITIONS } from './levels.js';
+
+/**
+ * Loads a specific level configuration into the game state.
+ */
+export function loadLevel(state, levelId) {
+  const level = LEVELS[levelId] || LEVELS[1];
+  state.currentLevel = level.id;
+  state.frictionMode = level.initialFriction;
+  state.energy = CONFIG.ENERGY.MAX;
+  state.maxEnergy = CONFIG.ENERGY.MAX;
+  state.halfLife = level.halfLife;
+  state.selectedSolenoidId = null;
+
+  state.player.x = CONFIG.LAB.RING_CENTER_X;
+  state.player.y = CONFIG.LAB.RING_CENTER_Y + 210;
+  state.player.vx = 0;
+  state.player.vy = 0;
+  state.player.isMoving = false;
+
+  state.solenoidMounts = level.sequenceOrder.map((id, idx) => ({
+    id,
+    x: MOUNT_POSITIONS[id].x,
+    y: MOUNT_POSITIONS[id].y,
+    ringIndex: 0,
+    angle: MOUNT_POSITIONS[id].angle,
+    orderIndex: idx,
+  }));
+
+  state.solenoids = level.sequenceOrder.map((id) => ({
+    id,
+    x: MOUNT_POSITIONS[id].x,
+    y: MOUNT_POSITIONS[id].y,
+    angle: MOUNT_POSITIONS[id].angle,
+    active: false,
+    selected: false,
+    plungerPos: 0,
+    plungerDir: 1,
+    aligned: false,
+  }));
+
+  state.pinLocks = level.sequenceOrder.map((id, idx) => ({
+    id: `P${idx + 1}`,
+    solenoidId: id,
+    x: MOUNT_POSITIONS[id].lockX,
+    y: MOUNT_POSITIONS[id].lockY,
+    unlocked: false,
+    pulseFlash: 0,
+  }));
+
+  state.sequence = {
+    order: [...level.sequenceOrder],
+    index: 0,
+    timer: level.beatWindow,
+    beatWindow: level.beatWindow,
+    status: 'active',
+    feedbackTimer: 0,
+  };
+
+  state.particleTrails = Array.from({ length: level.particleCount }, (_, i) => ({
+    angle: (i * Math.PI * 2) / level.particleCount,
+    speed: level.particleSpeed,
+    spawnTimer: 0,
+    particles: [],
+  }));
+}
 
 /**
  * Custom game-state variables and state factory.
  */
 export function createInitialState() {
-  return {
-    screen: 'menu', // 'menu' | 'playing' | 'paused' | 'levelComplete' | 'gameOver'
+  const state = {
+    screen: 'playing', // 'menu' | 'playing' | 'paused' | 'levelComplete' | 'gameOver'
     currentLevel: 1,
-    frictionMode: 'high', // 'high' | 'zero'
+    frictionMode: 'high',
     isRunning: false,
     lastTimestamp: 0,
     deltaTime: 0,
@@ -20,38 +86,24 @@ export function createInitialState() {
       angle: -Math.PI / 2,
       isMoving: false,
     },
-    solenoidMounts: [
-      { id: 'S1', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y - 260, ringIndex: 0, angle: -Math.PI / 2 },
-      { id: 'S2', x: CONFIG.LAB.RING_CENTER_X + 260, y: CONFIG.LAB.RING_CENTER_Y, ringIndex: 0, angle: 0 },
-      { id: 'S3', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 260, ringIndex: 0, angle: Math.PI / 2 },
-      { id: 'S4', x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, ringIndex: 0, angle: Math.PI },
-    ],
-    solenoids: [
-      { id: 'S1', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y - 260, angle: -Math.PI / 2, active: false, selected: false, plungerPos: 0, plungerDir: 1, aligned: false },
-      { id: 'S2', x: CONFIG.LAB.RING_CENTER_X + 260, y: CONFIG.LAB.RING_CENTER_Y, angle: 0, active: false, selected: false, plungerPos: 0, plungerDir: 1, aligned: false },
-      { id: 'S3', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 260, angle: Math.PI / 2, active: false, selected: false, plungerPos: 0, plungerDir: 1, aligned: false },
-      { id: 'S4', x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, angle: Math.PI, active: false, selected: false, plungerPos: 0, plungerDir: 1, aligned: false },
-    ],
+    solenoidMounts: [],
+    solenoids: [],
     selectedSolenoidId: null,
-    pinLocks: [
-      { id: 'P1', solenoidId: 'S1', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y - 130, unlocked: false, pulseFlash: 0 },
-      { id: 'P2', solenoidId: 'S2', x: CONFIG.LAB.RING_CENTER_X + 130, y: CONFIG.LAB.RING_CENTER_Y, unlocked: false, pulseFlash: 0 },
-      { id: 'P3', solenoidId: 'S3', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 130, unlocked: false, pulseFlash: 0 },
-      { id: 'P4', solenoidId: 'S4', x: CONFIG.LAB.RING_CENTER_X - 130, y: CONFIG.LAB.RING_CENTER_Y, unlocked: false, pulseFlash: 0 },
-    ],
+    pinLocks: [],
     energy: CONFIG.ENERGY.MAX,
     maxEnergy: CONFIG.ENERGY.MAX,
     halfLife: CONFIG.ENERGY.HALF_LIFE_SECONDS,
     sequence: {
-      order: ['S1', 'S2', 'S3', 'S4'],
+      order: ['S1', 'S2', 'S3'],
       index: 0,
       timer: CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS,
-      status: 'active', // 'active' | 'success' | 'failed'
+      beatWindow: CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS,
+      status: 'active',
       feedbackTimer: 0,
     },
-    particleTrails: [
-      { angle: 0, speed: 0.85, spawnTimer: 0, particles: [] },
-      { angle: Math.PI, speed: 0.85, spawnTimer: 0, particles: [] },
-    ],
+    particleTrails: [],
   };
+
+  loadLevel(state, 1);
+  return state;
 }
