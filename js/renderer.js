@@ -387,42 +387,48 @@ function drawPlayer(ctx, player, timeSeconds) {
 }
 
 /**
- * Renders the current game state to the HTML5 Canvas.
+ * Draws the polished laboratory HUD (level, friction, solenoid status, pin-locks, energy, sequence).
  */
-export function render(ctx, state) {
-  const timeSeconds = state.lastTimestamp * 0.001;
+function drawHUD(ctx, state) {
+  const pad = CONFIG.LAB.CHAMBER_PADDING;
+  const levelCfg = LEVELS[state.currentLevel];
+  const frictionCfg = state.frictionMode === 'zero' ? CONFIG.FRICTION.ZERO : CONFIG.FRICTION.HIGH;
+  const activeSolenoids = state.solenoids.filter((s) => s.active).length;
+  const unlockedLocks = state.pinLocks.filter((p) => p.unlocked).length;
 
-  drawLabBackground(ctx);
-  drawCyclotronRings(ctx, timeSeconds);
-  drawSolenoidMounts(ctx, state.solenoidMounts, timeSeconds);
-  drawParticleTrails(ctx, state.particleTrails);
-  drawPinLocks(ctx, state.pinLocks, state.solenoids);
-  drawSolenoids(ctx, state.solenoids, state.player, timeSeconds);
-  drawPlayer(ctx, state.player, timeSeconds);
-
-  // Phase 02 environment header
+  // Top-left: Level & Friction state
+  ctx.textAlign = 'left';
   ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
   ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
-  ctx.textAlign = 'left';
   ctx.fillText(
-    `${CONFIG.TITLE} — Sector ${state.currentLevel}`,
-    CONFIG.LAB.CHAMBER_PADDING + 14,
-    CONFIG.LAB.CHAMBER_PADDING + 24
+    `LEVEL ${state.currentLevel}/2 — ${levelCfg ? levelCfg.name : ''}`,
+    pad + 14,
+    pad + 22
   );
 
-  // Room friction state indicator
-  const frictionCfg = state.frictionMode === 'zero' ? CONFIG.FRICTION.ZERO : CONFIG.FRICTION.HIGH;
   ctx.fillStyle = frictionCfg.COLOR;
   ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
+  ctx.fillText(`FRICTION: ${frictionCfg.LABEL} [F]`, pad + 14, pad + 42);
+
+  // Top-center: Solenoid & Pin-Lock progress
+  ctx.textAlign = 'center';
+  ctx.fillStyle = CONFIG.COLORS.ACCENT_CYAN;
+  ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
   ctx.fillText(
-    `STATE: ${frictionCfg.LABEL} [F]`,
-    CONFIG.LAB.CHAMBER_PADDING + 14,
-    CONFIG.LAB.CHAMBER_PADDING + 44
+    `SOLENOIDS: ${activeSolenoids}/${state.solenoids.length} ACTIVE   |   PIN-LOCKS: ${unlockedLocks}/${state.pinLocks.length} UNLOCKED`,
+    CONFIG.LAB.RING_CENTER_X,
+    pad + 22
   );
 
-  // Pulse Energy & Half-Life indicator
-  const barX = CONFIG.CANVAS_WIDTH - CONFIG.LAB.CHAMBER_PADDING - 220;
-  const barY = CONFIG.LAB.CHAMBER_PADDING + 14;
+  if (levelCfg && levelCfg.tutorialHint) {
+    ctx.fillStyle = 'rgba(226, 236, 247, 0.72)';
+    ctx.font = '11px "Segoe UI", system-ui, sans-serif';
+    ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, pad + 42);
+  }
+
+  // Top-right: Pulse Energy & Half-Life bar
+  const barX = CONFIG.CANVAS_WIDTH - pad - 216;
+  const barY = pad + 12;
   const barW = 200;
   const barH = 14;
   const ratio = state.energy / state.maxEnergy;
@@ -439,12 +445,12 @@ export function render(ctx, state) {
   ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
   ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText(`ENERGY ${Math.ceil(state.energy)}% (t½ ${state.halfLife}s)`, barX - 12, barY + 11);
+  ctx.fillText(`ENERGY ${Math.ceil(state.energy)}% (t½ ${state.halfLife}s)`, barX, barY + 30);
 
-  // Rhythmic Sequence indicator
+  // Bottom-center: Rhythmic Sequence indicator
   const { sequence } = state;
   const seqX = CONFIG.LAB.RING_CENTER_X;
-  const seqY = CONFIG.CANVAS_HEIGHT - CONFIG.LAB.CHAMBER_PADDING - 18;
+  const seqY = CONFIG.CANVAS_HEIGHT - pad - 18;
   const nextId = sequence.order[sequence.index] || 'DONE';
   ctx.textAlign = 'center';
   ctx.font = 'bold 13px "Segoe UI", system-ui, sans-serif';
@@ -461,14 +467,23 @@ export function render(ctx, state) {
       seqX,
       seqY
     );
-  // Level tutorial / objective hint
-  const levelCfg = LEVELS[state.currentLevel];
-  if (levelCfg && levelCfg.tutorialHint) {
-    ctx.fillStyle = 'rgba(226, 236, 247, 0.78)';
-    ctx.font = '12px "Segoe UI", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(levelCfg.tutorialHint, CONFIG.LAB.RING_CENTER_X, CONFIG.LAB.CHAMBER_PADDING + 24);
   }
+}
+
+/**
+ * Renders the current game state to the HTML5 Canvas.
+ */
+export function render(ctx, state) {
+  const timeSeconds = state.lastTimestamp * 0.001;
+
+  drawLabBackground(ctx);
+  drawCyclotronRings(ctx, timeSeconds);
+  drawSolenoidMounts(ctx, state.solenoidMounts, timeSeconds);
+  drawParticleTrails(ctx, state.particleTrails);
+  drawPinLocks(ctx, state.pinLocks, state.solenoids);
+  drawSolenoids(ctx, state.solenoids, state.player, timeSeconds);
+  drawPlayer(ctx, state.player, timeSeconds);
+  drawHUD(ctx, state);
 
   // Level Complete overlay (Phase 14 Level 1 -> Level 2 progression)
   if (state.screen === 'levelComplete') {
