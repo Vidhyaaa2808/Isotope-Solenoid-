@@ -88,6 +88,54 @@ function drawCyclotronRings(ctx, timeSeconds) {
 }
 
 /**
+ * Draws the player unit with movement animation.
+ */
+function drawPlayer(ctx, player, timeSeconds) {
+  const { PLAYER } = CONFIG;
+
+  ctx.save();
+  ctx.translate(player.x, player.y);
+
+  // Movement thruster / pulse aura
+  if (player.isMoving) {
+    const pulseRadius = player.radius + 6 + Math.sin(timeSeconds * 16) * 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, pulseRadius, 0, Math.PI * 2);
+    ctx.strokeStyle = PLAYER.THRUSTER_COLOR;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  ctx.rotate(player.angle);
+
+  // Outer chassis
+  ctx.beginPath();
+  ctx.arc(0, 0, player.radius, 0, Math.PI * 2);
+  ctx.fillStyle = '#182b44';
+  ctx.fill();
+  ctx.strokeStyle = PLAYER.COLOR;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Inner magnetic core
+  ctx.beginPath();
+  ctx.arc(0, 0, player.radius * 0.45, 0, Math.PI * 2);
+  ctx.fillStyle = PLAYER.CORE_COLOR;
+  ctx.fill();
+
+  // Directional emitter / visor
+  ctx.beginPath();
+  ctx.moveTo(player.radius * 0.55, -5);
+  ctx.lineTo(player.radius + 4, 0);
+  ctx.lineTo(player.radius * 0.55, 5);
+  ctx.closePath();
+  ctx.fillStyle = PLAYER.CORE_COLOR;
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
  * Renders the current game state to the HTML5 Canvas.
  */
 export function render(ctx, state) {
@@ -95,6 +143,7 @@ export function render(ctx, state) {
 
   drawLabBackground(ctx);
   drawCyclotronRings(ctx, timeSeconds);
+  drawPlayer(ctx, state.player, timeSeconds);
 
   // Phase 02 environment header
   ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;

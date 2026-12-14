@@ -25,4 +25,11 @@ export const CONFIG = {
     RING_CENTER_Y: 360,
     RING_RADII: [260, 195, 130],
   },
+  PLAYER: {
+    RADIUS: 16,
+    SPEED: 260,
+    COLOR: '#e2ecf7',
+    CORE_COLOR: '#00d8ff',
+    THRUSTER_COLOR: 'rgba(0, 216, 255, 0.5)',
+  },
 };

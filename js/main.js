@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { createInitialState } from './state.js';
 import { createInputHandler } from './input.js';
+import { update } from './game.js';
 import { render } from './renderer.js';
 
 /**
@@ -28,6 +29,7 @@ function init() {
     const dt = state.lastTimestamp ? Math.min((timestamp - state.lastTimestamp) / 1000, 0.1) : 0;
     state.lastTimestamp = timestamp;
     state.deltaTime = dt;
+    update(state, input, dt);
     render(ctx, state, input);
     if (state.isRunning) {
       requestAnimationFrame(frame);
