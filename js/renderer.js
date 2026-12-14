@@ -85,6 +85,52 @@ function drawCyclotronRings(ctx, timeSeconds) {
   ctx.beginPath();
   ctx.arc(cx, cy, 90, 0, Math.PI * 2);
   ctx.fill();
+
+  // Central core ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+  ctx.fillStyle = '#112238';
+  ctx.fill();
+  ctx.strokeStyle = COLORS.ACCENT_CYAN;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+/**
+ * Draws radial conduits and solenoid mounting pads on the containment rings.
+ */
+function drawSolenoidMounts(ctx, mounts, timeSeconds) {
+  const { RING_CENTER_X: cx, RING_CENTER_Y: cy } = CONFIG.LAB;
+
+  mounts.forEach((mount) => {
+    // Radial conduit connecting core to mount
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(mount.x, mount.y);
+    ctx.strokeStyle = 'rgba(0, 216, 255, 0.14)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 8]);
+    ctx.lineDashOffset = -timeSeconds * 18;
+    ctx.stroke();
+    ctx.restore();
+
+    // Mounting pad base
+    ctx.beginPath();
+    ctx.arc(mount.x, mount.y, 22, 0, Math.PI * 2);
+    ctx.fillStyle = '#13243a';
+    ctx.fill();
+    ctx.strokeStyle = '#2d5a7b';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Mount label
+    ctx.fillStyle = 'rgba(226, 236, 247, 0.65)';
+    ctx.font = 'bold 11px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(mount.id, mount.x, mount.y);
+  });
 }
 
 /**
@@ -143,6 +189,7 @@ export function render(ctx, state) {
 
   drawLabBackground(ctx);
   drawCyclotronRings(ctx, timeSeconds);
+  drawSolenoidMounts(ctx, state.solenoidMounts, timeSeconds);
   drawPlayer(ctx, state.player, timeSeconds);
 
   // Phase 02 environment header
