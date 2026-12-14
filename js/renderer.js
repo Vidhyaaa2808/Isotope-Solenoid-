@@ -295,4 +295,25 @@ export function render(ctx, state) {
     CONFIG.LAB.CHAMBER_PADDING + 14,
     CONFIG.LAB.CHAMBER_PADDING + 24
   );
+
+  // Pulse Energy & Half-Life indicator
+  const barX = CONFIG.CANVAS_WIDTH - CONFIG.LAB.CHAMBER_PADDING - 220;
+  const barY = CONFIG.LAB.CHAMBER_PADDING + 14;
+  const barW = 200;
+  const barH = 14;
+  const ratio = state.energy / state.maxEnergy;
+
+  ctx.fillStyle = 'rgba(11, 18, 30, 0.85)';
+  ctx.fillRect(barX - 4, barY - 4, barW + 8, barH + 8);
+  ctx.strokeStyle = CONFIG.COLORS.CHAMBER_BORDER;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(barX - 4, barY - 4, barW + 8, barH + 8);
+
+  ctx.fillStyle = state.energy <= CONFIG.ENERGY.LOW_THRESHOLD ? '#ff5c5c' : '#00e5ff';
+  ctx.fillRect(barX, barY, barW * ratio, barH);
+
+  ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
+  ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(`ENERGY ${Math.ceil(state.energy)}% (t½ ${state.halfLife}s)`, barX - 12, barY + 11);
 }

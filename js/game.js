@@ -107,7 +107,31 @@ function updatePlungers(state, dt) {
       s.plungerDir = 1;
     }
 
+    const wasAligned = s.aligned;
     s.aligned = s.active && Math.abs(s.plungerPos - ALIGN_TARGET) <= ALIGN_TOLERANCE;
+    if (s.aligned && !wasAligned) {
+      state.energy = Math.min(state.maxEnergy, state.energy + CONFIG.ENERGY.ALIGN_RECHARGE);
+    }
+  }
+}
+
+/**
+ * Updates pulse energy using half-life exponential decay and active solenoid drain.
+ */
+function updateEnergy(state, dt) {
+  const halfLifeFactor = Math.pow(0.5, dt / state.halfLife);
+  state.energy *= halfLifeFactor;
+
+  const activeCount = state.solenoids.filter((s) => s.active).length;
+  state.energy -= activeCount * CONFIG.ENERGY.ACTIVE_DRAIN_PER_SEC * dt;
+  state.energy = Math.max(0, Math.min(state.maxEnergy, state.energy));
+
+  if (state.energy <= 0.5) {
+    state.energy = 0;
+    state.solenoids.forEach((s) => {
+      s.active = false;
+      s.aligned = false;
+    });
   }
 }
 
@@ -118,4 +142,5 @@ export function update(state, input, dt) {
   updatePlayer(state, input, dt);
   updateSolenoids(state, input);
   updatePlungers(state, dt);
+  updateEnergy(state, dt);
 }

@@ -32,5 +32,8 @@ export function createInitialState() {
       { id: 'S4', x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, angle: Math.PI, active: false, selected: false, plungerPos: 0, plungerDir: 1, aligned: false },
     ],
     selectedSolenoidId: null,
+    energy: CONFIG.ENERGY.MAX,
+    maxEnergy: CONFIG.ENERGY.MAX,
+    halfLife: CONFIG.ENERGY.HALF_LIFE_SECONDS,
   };
 }

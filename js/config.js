@@ -46,4 +46,11 @@ export const CONFIG = {
     ALIGN_TOLERANCE: 0.14,
     ALIGNED_COLOR: '#38ef7d',
   },
+  ENERGY: {
+    MAX: 100,
+    HALF_LIFE_SECONDS: 18,
+    ACTIVE_DRAIN_PER_SEC: 2.5,
+    ALIGN_RECHARGE: 8,
+    LOW_THRESHOLD: 25,
+  },
 };
