@@ -8,7 +8,7 @@ export function loadLevel(state, levelId) {
   const level = LEVELS[levelId] || LEVELS[1];
   state.currentLevel = level.id;
   state.frictionMode = level.initialFriction;
-  state.energy = CONFIG.ENERGY.MAX;
+  state.energy = level.initialEnergy !== undefined ? level.initialEnergy : CONFIG.ENERGY.MAX;
   state.maxEnergy = CONFIG.ENERGY.MAX;
   state.halfLife = level.halfLife;
   state.selectedSolenoidId = null;

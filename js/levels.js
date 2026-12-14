@@ -26,6 +26,18 @@ export const LEVELS = {
     initialFriction: 'high',
     tutorialHint: 'FINALE: Alternate Friction [F] • Dodge Particle Trails • Align S1 → S2 → S3 → S4',
   },
+  3: {
+    id: 3,
+    name: 'Magnetic Overload',
+    sequenceOrder: ['S1', 'S3', 'S2', 'S4', 'S5', 'S6'],
+    beatWindow: 4.8,
+    halfLife: 13,
+    initialEnergy: 80,
+    particleCount: 2,
+    particleSpeed: 1.05,
+    initialFriction: 'high',
+    tutorialHint: 'OVERLOAD: Limited Energy (80%) • Synchronize 6 Solenoids in Sequence!',
+  },
 };
 
 export const MOUNT_POSITIONS = {
@@ -33,4 +45,6 @@ export const MOUNT_POSITIONS = {
   S2: { x: CONFIG.LAB.RING_CENTER_X + 260, y: CONFIG.LAB.RING_CENTER_Y, angle: 0, lockX: CONFIG.LAB.RING_CENTER_X + 130, lockY: CONFIG.LAB.RING_CENTER_Y },
   S3: { x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 260, angle: Math.PI / 2, lockX: CONFIG.LAB.RING_CENTER_X, lockY: CONFIG.LAB.RING_CENTER_Y + 130 },
   S4: { x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, angle: Math.PI, lockX: CONFIG.LAB.RING_CENTER_X - 130, lockY: CONFIG.LAB.RING_CENTER_Y },
+  S5: { x: CONFIG.LAB.RING_CENTER_X + 184, y: CONFIG.LAB.RING_CENTER_Y - 184, angle: -Math.PI / 4, lockX: CONFIG.LAB.RING_CENTER_X + 92, lockY: CONFIG.LAB.RING_CENTER_Y - 92 },
+  S6: { x: CONFIG.LAB.RING_CENTER_X - 184, y: CONFIG.LAB.RING_CENTER_Y + 184, angle: (3 * Math.PI) / 4, lockX: CONFIG.LAB.RING_CENTER_X - 92, lockY: CONFIG.LAB.RING_CENTER_Y + 92 },
 };

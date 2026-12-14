@@ -281,7 +281,10 @@ export function update(state, input, dt) {
   }
 
   if (state.screen === 'menu') {
-    if (input.keys.has('Digit2')) {
+    if (input.keys.has('Digit3')) {
+      loadLevel(state, 3);
+      state.screen = 'playing';
+    } else if (input.keys.has('Digit2')) {
       loadLevel(state, 2);
       state.screen = 'playing';
     } else if (input.keys.has('Enter') || input.keys.has('Space') || input.keys.has('Digit1') || input.mouse.clicked) {
@@ -304,13 +307,9 @@ export function update(state, input, dt) {
   if (state.screen === 'levelComplete') {
     if (input.keys.has('Enter') || input.mouse.clicked) {
       input.mouse.clicked = false;
-      if (state.currentLevel === 1) {
-        loadLevel(state, 2);
-        state.screen = 'playing';
-      } else {
-        loadLevel(state, 1);
-        state.screen = 'playing';
-      }
+      const nextLevel = state.currentLevel + 1;
+      loadLevel(state, nextLevel <= 3 ? nextLevel : 1);
+      state.screen = 'playing';
     }
     return;
   }
