@@ -222,6 +222,33 @@ function updateEnergy(state, dt) {
 }
 
 /**
+ * Updates moving decaying particle trails along the cyclotron ring.
+ */
+function updateParticleTrails(state, dt) {
+  const { RING_CENTER_X: cx, RING_CENTER_Y: cy } = CONFIG.LAB;
+  const { ORBIT_RADIUS, DECAY_RATE, SPAWN_INTERVAL } = CONFIG.PARTICLES;
+
+  for (const emitter of state.particleTrails) {
+    emitter.angle += emitter.speed * dt;
+    emitter.spawnTimer += dt;
+
+    if (emitter.spawnTimer >= SPAWN_INTERVAL) {
+      emitter.spawnTimer = 0;
+      emitter.particles.push({
+        x: cx + Math.cos(emitter.angle) * ORBIT_RADIUS,
+        y: cy + Math.sin(emitter.angle) * ORBIT_RADIUS,
+        life: 1.0,
+      });
+    }
+
+    for (const p of emitter.particles) {
+      p.life -= DECAY_RATE * dt;
+    }
+    emitter.particles = emitter.particles.filter((p) => p.life > 0);
+  }
+}
+
+/**
  * Main game logic update step.
  */
 export function update(state, input, dt) {
@@ -232,4 +259,5 @@ export function update(state, input, dt) {
   updatePinLocks(state, dt);
   updateSequence(state, dt);
   updateEnergy(state, dt);
+  updateParticleTrails(state, dt);
 }

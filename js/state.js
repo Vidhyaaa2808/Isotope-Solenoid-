@@ -49,5 +49,9 @@ export function createInitialState() {
       status: 'active', // 'active' | 'success' | 'failed'
       feedbackTimer: 0,
     },
+    particleTrails: [
+      { angle: 0, speed: 0.85, spawnTimer: 0, particles: [] },
+      { angle: Math.PI, speed: 0.85, spawnTimer: 0, particles: [] },
+    ],
   };
 }

@@ -77,4 +77,11 @@ export const CONFIG = {
       LABEL: 'ZERO FRICTION',
     },
   },
+  PARTICLES: {
+    ORBIT_RADIUS: 195,
+    DECAY_RATE: 0.55,
+    HAZARD_RADIUS: 13,
+    COLOR: '#ff4d6d',
+    SPAWN_INTERVAL: 0.05,
+  },
 };

@@ -134,6 +134,37 @@ function drawSolenoidMounts(ctx, mounts, timeSeconds) {
 }
 
 /**
+ * Draws moving decaying particle trails along the cyclotron ring.
+ */
+function drawParticleTrails(ctx, particleTrails) {
+  const { RING_CENTER_X: cx, RING_CENTER_Y: cy } = CONFIG.LAB;
+  const { ORBIT_RADIUS, HAZARD_RADIUS, COLOR } = CONFIG.PARTICLES;
+
+  for (const emitter of particleTrails) {
+    for (const p of emitter.particles) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, HAZARD_RADIUS * 0.75 * p.life, 0, Math.PI * 2);
+      ctx.fillStyle = COLOR;
+      ctx.globalAlpha = p.life * 0.55;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Emitter head
+    const headX = cx + Math.cos(emitter.angle) * ORBIT_RADIUS;
+    const headY = cy + Math.sin(emitter.angle) * ORBIT_RADIUS;
+    ctx.beginPath();
+    ctx.arc(headX, headY, HAZARD_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = COLOR;
+    ctx.fill();
+    ctx.strokeStyle = '#ffd6de';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
+
+/**
  * Draws mechanical pin-locks on the inner cyclotron ring.
  */
 function drawPinLocks(ctx, pinLocks, solenoids) {
@@ -334,6 +365,7 @@ export function render(ctx, state) {
   drawLabBackground(ctx);
   drawCyclotronRings(ctx, timeSeconds);
   drawSolenoidMounts(ctx, state.solenoidMounts, timeSeconds);
+  drawParticleTrails(ctx, state.particleTrails);
   drawPinLocks(ctx, state.pinLocks, state.solenoids);
   drawSolenoids(ctx, state.solenoids, state.player, timeSeconds);
   drawPlayer(ctx, state.player, timeSeconds);
