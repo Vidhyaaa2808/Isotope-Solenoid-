@@ -134,6 +134,68 @@ function drawSolenoidMounts(ctx, mounts, timeSeconds) {
 }
 
 /**
+ * Draws functional solenoid rigs with active/inactive and selection states.
+ */
+function drawSolenoids(ctx, solenoids, player, timeSeconds) {
+  const { SOLENOID } = CONFIG;
+
+  solenoids.forEach((s) => {
+    const distToPlayer = Math.hypot(player.x - s.x, player.y - s.y);
+    const inRange = distToPlayer <= SOLENOID.INTERACT_RANGE;
+
+    ctx.save();
+    ctx.translate(s.x, s.y);
+
+    // Active magnetic glow
+    if (s.active) {
+      const glowRadius = SOLENOID.RADIUS + 10 + Math.sin(timeSeconds * 6) * 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, glowRadius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.16)';
+      ctx.fill();
+    }
+
+    // Selection ring
+    if (s.selected) {
+      ctx.beginPath();
+      ctx.arc(0, 0, SOLENOID.RADIUS + 5, 0, Math.PI * 2);
+      ctx.strokeStyle = SOLENOID.SELECTED_COLOR;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Solenoid housing
+    ctx.beginPath();
+    ctx.arc(0, 0, SOLENOID.RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = s.active ? '#10354d' : '#162538';
+    ctx.fill();
+    ctx.strokeStyle = s.active ? SOLENOID.ACTIVE_COLOR : SOLENOID.INACTIVE_COLOR;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Coil indicator bars
+    ctx.strokeStyle = s.active ? SOLENOID.ACTIVE_COLOR : '#4a6b8a';
+    ctx.lineWidth = 2;
+    for (let offset = -8; offset <= 8; offset += 8) {
+      ctx.beginPath();
+      ctx.moveTo(-10, offset);
+      ctx.lineTo(10, offset);
+      ctx.stroke();
+    }
+
+    // Proximity prompt
+    if (inRange) {
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 11px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('[E / Click]', 0, -SOLENOID.RADIUS - 12);
+    }
+
+    ctx.restore();
+  });
+}
+
+/**
  * Draws the player unit with movement animation.
  */
 function drawPlayer(ctx, player, timeSeconds) {
@@ -190,6 +252,7 @@ export function render(ctx, state) {
   drawLabBackground(ctx);
   drawCyclotronRings(ctx, timeSeconds);
   drawSolenoidMounts(ctx, state.solenoidMounts, timeSeconds);
+  drawSolenoids(ctx, state.solenoids, state.player, timeSeconds);
   drawPlayer(ctx, state.player, timeSeconds);
 
   // Phase 02 environment header

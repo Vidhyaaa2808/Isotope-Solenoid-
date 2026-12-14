@@ -25,5 +25,12 @@ export function createInitialState() {
       { id: 'S3', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 260, ringIndex: 0, angle: Math.PI / 2 },
       { id: 'S4', x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, ringIndex: 0, angle: Math.PI },
     ],
+    solenoids: [
+      { id: 'S1', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y - 260, angle: -Math.PI / 2, active: false, selected: false },
+      { id: 'S2', x: CONFIG.LAB.RING_CENTER_X + 260, y: CONFIG.LAB.RING_CENTER_Y, angle: 0, active: false, selected: false },
+      { id: 'S3', x: CONFIG.LAB.RING_CENTER_X, y: CONFIG.LAB.RING_CENTER_Y + 260, angle: Math.PI / 2, active: false, selected: false },
+      { id: 'S4', x: CONFIG.LAB.RING_CENTER_X - 260, y: CONFIG.LAB.RING_CENTER_Y, angle: Math.PI, active: false, selected: false },
+    ],
+    selectedSolenoidId: null,
   };
 }

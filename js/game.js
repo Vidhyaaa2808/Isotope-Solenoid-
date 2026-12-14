@@ -39,9 +39,57 @@ function updatePlayer(state, input, dt) {
   player.y = Math.max(minY, Math.min(maxY, player.y));
 }
 
+let wasInteractPressed = false;
+
+/**
+ * Handles solenoid selection and activation via mouse click or nearby keyboard interaction.
+ */
+function updateSolenoids(state, input) {
+  const { solenoids, player } = state;
+  const { RADIUS, INTERACT_RANGE } = CONFIG.SOLENOID;
+
+  // Mouse click selection & toggle
+  if (input.mouse.clicked) {
+    for (const s of solenoids) {
+      if (Math.hypot(input.mouse.x - s.x, input.mouse.y - s.y) <= RADIUS + 8) {
+        solenoids.forEach((other) => {
+          other.selected = other.id === s.id;
+        });
+        s.active = !s.active;
+        state.selectedSolenoidId = s.id;
+        break;
+      }
+    }
+    input.mouse.clicked = false;
+  }
+
+  // Keyboard proximity interaction (E or Space)
+  const interactPressed = input.keys.has('KeyE') || input.keys.has('Space');
+  if (interactPressed && !wasInteractPressed) {
+    let nearest = null;
+    let minDist = INTERACT_RANGE;
+    for (const s of solenoids) {
+      const dist = Math.hypot(player.x - s.x, player.y - s.y);
+      if (dist <= minDist) {
+        minDist = dist;
+        nearest = s;
+      }
+    }
+    if (nearest) {
+      solenoids.forEach((other) => {
+        other.selected = other.id === nearest.id;
+      });
+      nearest.active = !nearest.active;
+      state.selectedSolenoidId = nearest.id;
+    }
+  }
+  wasInteractPressed = interactPressed;
+}
+
 /**
  * Main game logic update step.
  */
 export function update(state, input, dt) {
   updatePlayer(state, input, dt);
+  updateSolenoids(state, input);
 }

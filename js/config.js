@@ -32,4 +32,11 @@ export const CONFIG = {
     CORE_COLOR: '#00d8ff',
     THRUSTER_COLOR: 'rgba(0, 216, 255, 0.5)',
   },
+  SOLENOID: {
+    RADIUS: 24,
+    INTERACT_RANGE: 68,
+    INACTIVE_COLOR: '#355070',
+    ACTIVE_COLOR: '#00e5ff',
+    SELECTED_COLOR: '#ffd166',
+  },
 };
