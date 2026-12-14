@@ -8,8 +8,21 @@ export const CONFIG = {
   VERSION: '0.1.0',
   COLORS: {
     BACKGROUND: '#0b121e',
+    LAB_GRID: 'rgba(31, 53, 82, 0.35)',
+    CHAMBER_BG: '#0e1726',
+    CHAMBER_BORDER: '#264466',
+    RING_OUTER: '#1d4e6e',
+    RING_INNER: '#00d8ff',
+    RING_GLOW: 'rgba(0, 216, 255, 0.18)',
     TEXT_PRIMARY: '#e2ecf7',
     ACCENT_CYAN: '#00d8ff',
     BORDER: '#1f3552',
+  },
+  LAB: {
+    GRID_SIZE: 40,
+    CHAMBER_PADDING: 48,
+    RING_CENTER_X: 600,
+    RING_CENTER_Y: 360,
+    RING_RADII: [260, 195, 130],
   },
 };

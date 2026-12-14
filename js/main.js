@@ -25,7 +25,9 @@ function init() {
   state.isRunning = true;
 
   function frame(timestamp) {
+    const dt = state.lastTimestamp ? Math.min((timestamp - state.lastTimestamp) / 1000, 0.1) : 0;
     state.lastTimestamp = timestamp;
+    state.deltaTime = dt;
     render(ctx, state, input);
     if (state.isRunning) {
       requestAnimationFrame(frame);

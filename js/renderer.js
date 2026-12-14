@@ -1,22 +1,108 @@
 import { CONFIG } from './config.js';
 
 /**
+ * Draws the futuristic scientific laboratory background and grid.
+ */
+function drawLabBackground(ctx) {
+  const { CANVAS_WIDTH, CANVAS_HEIGHT, COLORS, LAB } = CONFIG;
+
+  ctx.fillStyle = COLORS.BACKGROUND;
+  ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+  // Subtle laboratory floor grid
+  ctx.strokeStyle = COLORS.LAB_GRID;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 0; x <= CANVAS_WIDTH; x += LAB.GRID_SIZE) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, CANVAS_HEIGHT);
+  }
+  for (let y = 0; y <= CANVAS_HEIGHT; y += LAB.GRID_SIZE) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(CANVAS_WIDTH, y);
+  }
+  ctx.stroke();
+
+  // Containment chamber floor
+  const pad = LAB.CHAMBER_PADDING;
+  ctx.fillStyle = COLORS.CHAMBER_BG;
+  ctx.fillRect(pad, pad, CANVAS_WIDTH - pad * 2, CANVAS_HEIGHT - pad * 2);
+
+  ctx.strokeStyle = COLORS.CHAMBER_BORDER;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(pad, pad, CANVAS_WIDTH - pad * 2, CANVAS_HEIGHT - pad * 2);
+}
+
+/**
+ * Draws concentric cyclotron containment rings with subtle energy glow.
+ */
+function drawCyclotronRings(ctx, timeSeconds) {
+  const { COLORS, LAB } = CONFIG;
+  const { RING_CENTER_X: cx, RING_CENTER_Y: cy, RING_RADII } = LAB;
+
+  const pulse = 0.75 + 0.25 * Math.sin(timeSeconds * 2.0);
+
+  RING_RADII.forEach((radius, index) => {
+    // Outer structural ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = COLORS.RING_OUTER;
+    ctx.lineWidth = 10 - index * 2;
+    ctx.stroke();
+
+    // Glowing magnetic conduit
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = COLORS.RING_INNER;
+    ctx.globalAlpha = (0.35 + index * 0.1) * pulse;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Segmented arc markers
+    const segments = 8;
+    const rotation = timeSeconds * (index % 2 === 0 ? 0.15 : -0.15);
+    ctx.save();
+    ctx.strokeStyle = COLORS.ACCENT_CYAN;
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 2;
+    for (let i = 0; i < segments; i++) {
+      const startAngle = rotation + (i * Math.PI * 2) / segments;
+      const endAngle = startAngle + 0.16;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 8, startAngle, endAngle);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  // Central cyclotron core glow
+  const gradient = ctx.createRadialGradient(cx, cy, 8, cx, cy, 90);
+  gradient.addColorStop(0, 'rgba(0, 216, 255, 0.28)');
+  gradient.addColorStop(1, 'rgba(0, 216, 255, 0)');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 90, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+/**
  * Renders the current game state to the HTML5 Canvas.
  */
 export function render(ctx, state) {
-  ctx.fillStyle = CONFIG.COLORS.BACKGROUND;
-  ctx.fillRect(0, 0, CONFIG.CANVAS_WIDTH, CONFIG.CANVAS_HEIGHT);
+  const timeSeconds = state.lastTimestamp * 0.001;
 
-  ctx.fillStyle = CONFIG.COLORS.ACCENT_CYAN;
-  ctx.font = 'bold 28px "Segoe UI", system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(CONFIG.TITLE, CONFIG.CANVAS_WIDTH / 2, CONFIG.CANVAS_HEIGHT / 2 - 16);
+  drawLabBackground(ctx);
+  drawCyclotronRings(ctx, timeSeconds);
 
+  // Phase 02 environment header
   ctx.fillStyle = CONFIG.COLORS.TEXT_PRIMARY;
-  ctx.font = '16px "Segoe UI", system-ui, sans-serif';
+  ctx.font = 'bold 14px "Segoe UI", system-ui, sans-serif';
+  ctx.textAlign = 'left';
   ctx.fillText(
-    `Phase 01 Ready — Screen: ${state.screen} | Level: ${state.currentLevel}`,
-    CONFIG.CANVAS_WIDTH / 2,
-    CONFIG.CANVAS_HEIGHT / 2 + 20
+    `${CONFIG.TITLE} — Sector ${state.currentLevel}`,
+    CONFIG.LAB.CHAMBER_PADDING + 14,
+    CONFIG.LAB.CHAMBER_PADDING + 24
   );
 }
