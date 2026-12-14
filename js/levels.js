@@ -51,6 +51,25 @@ export const LEVELS = {
     dynamicFrictionInterval: 6.0,
     tutorialHint: 'STORM: Dynamic Friction Shifts • 4 Particle Trails • Align S1 → S5 → S2 → S3 → S6 → S4',
   },
+  5: {
+    id: 5,
+    name: 'Final Containment',
+    sequenceOrder: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'],
+    stages: [
+      ['S1', 'S2'],
+      ['S3', 'S4'],
+      ['S5', 'S6'],
+      ['S1', 'S4', 'S2', 'S6'],
+    ],
+    beatWindow: 4.5,
+    halfLife: 11,
+    initialEnergy: 75,
+    particleCount: 4,
+    particleSpeed: 1.35,
+    initialFriction: 'high',
+    dynamicFrictionInterval: 4.5,
+    tutorialHint: 'FINAL CONTAINMENT: 4-Stage Reactor Stabilization • Dodge Trails & Dynamic Friction!',
+  },
 };
 
 export const MOUNT_POSITIONS = {

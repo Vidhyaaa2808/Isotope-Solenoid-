@@ -52,7 +52,9 @@ export function loadLevel(state, levelId) {
   }));
 
   state.sequence = {
-    order: [...level.sequenceOrder],
+    order: level.stages ? [...level.stages[0]] : [...level.sequenceOrder],
+    stages: level.stages ? level.stages.map((s) => [...s]) : null,
+    stageIndex: 0,
     index: 0,
     timer: level.beatWindow,
     beatWindow: level.beatWindow,

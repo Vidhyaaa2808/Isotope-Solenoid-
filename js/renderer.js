@@ -517,13 +517,17 @@ function drawHUD(ctx, state) {
   if (sequence.status === 'failed') {
     ctx.fillStyle = CONFIG.SEQUENCE.FAIL_COLOR;
     ctx.fillText('SEQUENCE RESET — ALIGN IN ORDER!', seqX, seqY);
+  } else if (sequence.status === 'stageClear') {
+    ctx.fillStyle = CONFIG.PIN_LOCK.UNLOCKED_COLOR;
+    ctx.fillText(`STAGE ${sequence.stageIndex}/${sequence.stages.length} COMPLETE — NEXT STAGE ACTIVE!`, seqX, seqY);
   } else if (sequence.status === 'success') {
     ctx.fillStyle = CONFIG.PIN_LOCK.UNLOCKED_COLOR;
     ctx.fillText('SEQUENCE COMPLETE — ALL PIN-LOCKS ACTUATED', seqX, seqY);
   } else {
     ctx.fillStyle = CONFIG.SEQUENCE.TARGET_COLOR;
+    const stagePrefix = sequence.stages ? `STAGE ${sequence.stageIndex + 1}/${sequence.stages.length}  |  ` : '';
     ctx.fillText(
-      `SEQUENCE: ${sequence.order.join(' → ')}  |  NEXT: ${nextId}  (${sequence.timer.toFixed(1)}s)`,
+      `${stagePrefix}SEQUENCE: ${sequence.order.join(' → ')}  |  NEXT: ${nextId}  (${sequence.timer.toFixed(1)}s)`,
       seqX,
       seqY
     );

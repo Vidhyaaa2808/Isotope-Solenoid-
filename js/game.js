@@ -160,9 +160,21 @@ function updatePlungers(state, dt) {
           sequence.index += 1;
           sequence.timer = sequence.beatWindow || CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
           if (sequence.index >= sequence.order.length) {
-            sequence.status = 'success';
-            state.screen = 'levelComplete';
-            playWin();
+            if (sequence.stages && sequence.stageIndex + 1 < sequence.stages.length) {
+              sequence.stageIndex += 1;
+              sequence.order = [...sequence.stages[sequence.stageIndex]];
+              sequence.index = 0;
+              sequence.status = 'stageClear';
+              sequence.feedbackTimer = 1.4;
+              state.pinLocks.forEach((p) => {
+                p.unlocked = false;
+              });
+              playAlign();
+            } else {
+              sequence.status = 'success';
+              state.screen = 'levelComplete';
+              playWin();
+            }
           } else {
             playAlign();
           }
@@ -289,7 +301,10 @@ export function update(state, input, dt) {
   }
 
   if (state.screen === 'menu') {
-    if (input.keys.has('Digit4')) {
+    if (input.keys.has('Digit5')) {
+      loadLevel(state, 5);
+      state.screen = 'playing';
+    } else if (input.keys.has('Digit4')) {
       loadLevel(state, 4);
       state.screen = 'playing';
     } else if (input.keys.has('Digit3')) {
@@ -319,7 +334,7 @@ export function update(state, input, dt) {
     if (input.keys.has('Enter') || input.mouse.clicked) {
       input.mouse.clicked = false;
       const nextLevel = state.currentLevel + 1;
-      loadLevel(state, nextLevel <= 4 ? nextLevel : 1);
+      loadLevel(state, nextLevel <= 5 ? nextLevel : 1);
       state.screen = 'playing';
     }
     return;
