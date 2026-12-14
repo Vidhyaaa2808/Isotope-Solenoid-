@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { playFail } from './audio.js';
 
 /**
  * Resolves circle-vs-circle push-out so the player does not overlap solid obstacles.
@@ -61,6 +62,7 @@ export function resolveCollisions(state, dt) {
     if (hit) {
       state.energy = Math.max(0, state.energy - 12);
       player.hitCooldown = 0.8;
+      playFail();
     }
   }
 

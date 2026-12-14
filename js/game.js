@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 import { loadLevel } from './state.js';
 import { resolveCollisions } from './collision.js';
+import { playPulse, playAlign, playFail, playWin } from './audio.js';
 
 /**
  * Updates player movement from keyboard input and enforces chamber boundaries.
@@ -83,6 +84,7 @@ function updateSolenoids(state, input) {
         });
         s.active = !s.active;
         state.selectedSolenoidId = s.id;
+        playPulse();
         break;
       }
     }
@@ -107,6 +109,7 @@ function updateSolenoids(state, input) {
       });
       nearest.active = !nearest.active;
       state.selectedSolenoidId = nearest.id;
+      playPulse();
     }
   }
   wasInteractPressed = interactPressed;
@@ -151,6 +154,9 @@ function updatePlungers(state, dt) {
           if (sequence.index >= sequence.order.length) {
             sequence.status = 'success';
             state.screen = 'levelComplete';
+            playWin();
+          } else {
+            playAlign();
           }
         } else {
           sequence.index = 0;
@@ -160,6 +166,7 @@ function updatePlungers(state, dt) {
           state.pinLocks.forEach((p) => {
             p.unlocked = false;
           });
+          playFail();
         }
       }
     }
