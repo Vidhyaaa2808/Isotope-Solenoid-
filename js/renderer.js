@@ -183,6 +183,37 @@ function drawSolenoids(ctx, solenoids, player, timeSeconds) {
       ctx.stroke();
     }
 
+    // Magnetic plunger & alignment target (pointing inward toward cyclotron core)
+    const inwardAngle = s.angle + Math.PI;
+    const strokeDist = s.plungerPos * CONFIG.PLUNGER.MAX_STROKE;
+    const targetDist = CONFIG.PLUNGER.ALIGN_TARGET * CONFIG.PLUNGER.MAX_STROKE;
+
+    ctx.save();
+    ctx.rotate(inwardAngle);
+
+    // Alignment target marker
+    ctx.beginPath();
+    ctx.arc(SOLENOID.RADIUS + targetDist, 0, 5, 0, Math.PI * 2);
+    ctx.strokeStyle = s.aligned ? CONFIG.PLUNGER.ALIGNED_COLOR : 'rgba(255, 209, 102, 0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Plunger rod
+    ctx.beginPath();
+    ctx.moveTo(SOLENOID.RADIUS - 4, 0);
+    ctx.lineTo(SOLENOID.RADIUS + strokeDist, 0);
+    ctx.strokeStyle = s.aligned ? CONFIG.PLUNGER.ALIGNED_COLOR : '#9cc2e6';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Plunger head
+    ctx.beginPath();
+    ctx.arc(SOLENOID.RADIUS + strokeDist, 0, 4, 0, Math.PI * 2);
+    ctx.fillStyle = s.aligned ? CONFIG.PLUNGER.ALIGNED_COLOR : '#e2ecf7';
+    ctx.fill();
+
+    ctx.restore();
+
     // Proximity prompt
     if (inRange) {
       ctx.fillStyle = '#ffd166';

@@ -87,9 +87,35 @@ function updateSolenoids(state, input) {
 }
 
 /**
+ * Updates magnetic plunger oscillation and alignment detection.
+ */
+function updatePlungers(state, dt) {
+  const { SPEED, ALIGN_TARGET, ALIGN_TOLERANCE } = CONFIG.PLUNGER;
+
+  for (const s of state.solenoids) {
+    if (s.active) {
+      s.plungerPos += s.plungerDir * SPEED * dt;
+      if (s.plungerPos >= 1) {
+        s.plungerPos = 1;
+        s.plungerDir = -1;
+      } else if (s.plungerPos <= 0) {
+        s.plungerPos = 0;
+        s.plungerDir = 1;
+      }
+    } else {
+      s.plungerPos = Math.max(0, s.plungerPos - SPEED * 1.5 * dt);
+      s.plungerDir = 1;
+    }
+
+    s.aligned = s.active && Math.abs(s.plungerPos - ALIGN_TARGET) <= ALIGN_TOLERANCE;
+  }
+}
+
+/**
  * Main game logic update step.
  */
 export function update(state, input, dt) {
   updatePlayer(state, input, dt);
   updateSolenoids(state, input);
+  updatePlungers(state, dt);
 }

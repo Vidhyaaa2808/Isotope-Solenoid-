@@ -39,4 +39,11 @@ export const CONFIG = {
     ACTIVE_COLOR: '#00e5ff',
     SELECTED_COLOR: '#ffd166',
   },
+  PLUNGER: {
+    MAX_STROKE: 28,
+    SPEED: 1.6,
+    ALIGN_TARGET: 0.85,
+    ALIGN_TOLERANCE: 0.14,
+    ALIGNED_COLOR: '#38ef7d',
+  },
 };
