@@ -343,6 +343,9 @@ function drawPlayer(ctx, player, timeSeconds) {
 
   ctx.save();
   ctx.translate(player.x, player.y);
+  if (player.hitCooldown > 0 && Math.floor(player.hitCooldown * 16) % 2 === 0) {
+    ctx.globalAlpha = 0.45;
+  }
 
   // Movement thruster / pulse aura
   if (player.isMoving) {

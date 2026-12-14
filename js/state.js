@@ -85,6 +85,7 @@ export function createInitialState() {
       radius: CONFIG.PLAYER.RADIUS,
       angle: -Math.PI / 2,
       isMoving: false,
+      hitCooldown: 0,
     },
     solenoidMounts: [],
     solenoids: [],

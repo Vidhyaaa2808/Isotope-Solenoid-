@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
 import { loadLevel } from './state.js';
+import { resolveCollisions } from './collision.js';
 
 /**
  * Updates player movement from keyboard input and enforces chamber boundaries.
@@ -278,4 +279,5 @@ export function update(state, input, dt) {
   updateSequence(state, dt);
   updateEnergy(state, dt);
   updateParticleTrails(state, dt);
+  resolveCollisions(state, dt);
 }
