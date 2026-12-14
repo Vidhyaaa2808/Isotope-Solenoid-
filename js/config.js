@@ -63,4 +63,12 @@ export const CONFIG = {
     TARGET_COLOR: '#ffd166',
     FAIL_COLOR: '#ff5c5c',
   },
+  FRICTION: {
+    HIGH: {
+      SPEED_MULTIPLIER: 0.65,
+      DAMPING: 14,
+      COLOR: '#ff9f43',
+      LABEL: 'HIGH FRICTION',
+    },
+  },
 };

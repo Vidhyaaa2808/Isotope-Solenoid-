@@ -348,6 +348,16 @@ export function render(ctx, state) {
     CONFIG.LAB.CHAMBER_PADDING + 24
   );
 
+  // Room friction state indicator
+  const frictionCfg = CONFIG.FRICTION.HIGH;
+  ctx.fillStyle = frictionCfg.COLOR;
+  ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
+  ctx.fillText(
+    `STATE: ${frictionCfg.LABEL}`,
+    CONFIG.LAB.CHAMBER_PADDING + 14,
+    CONFIG.LAB.CHAMBER_PADDING + 44
+  );
+
   // Pulse Energy & Half-Life indicator
   const barX = CONFIG.CANVAS_WIDTH - CONFIG.LAB.CHAMBER_PADDING - 220;
   const barY = CONFIG.LAB.CHAMBER_PADDING + 14;

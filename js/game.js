@@ -13,18 +13,29 @@ function updatePlayer(state, input, dt) {
   if (input.keys.has('KeyA') || input.keys.has('ArrowLeft')) dx -= 1;
   if (input.keys.has('KeyD') || input.keys.has('ArrowRight')) dx += 1;
 
+  const friction = CONFIG.FRICTION.HIGH;
+  const maxSpeed = CONFIG.PLAYER.SPEED * friction.SPEED_MULTIPLIER;
+
   if (dx !== 0 || dy !== 0) {
     const length = Math.hypot(dx, dy);
     dx /= length;
     dy /= length;
-    player.vx = dx * CONFIG.PLAYER.SPEED;
-    player.vy = dy * CONFIG.PLAYER.SPEED;
+    const targetVx = dx * maxSpeed;
+    const targetVy = dy * maxSpeed;
+    const blend = 1 - Math.exp(-friction.DAMPING * dt);
+    player.vx += (targetVx - player.vx) * blend;
+    player.vy += (targetVy - player.vy) * blend;
     player.angle = Math.atan2(dy, dx);
     player.isMoving = true;
   } else {
-    player.vx = 0;
-    player.vy = 0;
-    player.isMoving = false;
+    const damp = Math.exp(-friction.DAMPING * dt);
+    player.vx *= damp;
+    player.vy *= damp;
+    if (Math.hypot(player.vx, player.vy) < 4) {
+      player.vx = 0;
+      player.vy = 0;
+      player.isMoving = false;
+    }
   }
 
   player.x += player.vx * dt;
