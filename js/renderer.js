@@ -368,4 +368,26 @@ export function render(ctx, state) {
   ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText(`ENERGY ${Math.ceil(state.energy)}% (t½ ${state.halfLife}s)`, barX - 12, barY + 11);
+
+  // Rhythmic Sequence indicator
+  const { sequence } = state;
+  const seqX = CONFIG.LAB.RING_CENTER_X;
+  const seqY = CONFIG.CANVAS_HEIGHT - CONFIG.LAB.CHAMBER_PADDING - 18;
+  const nextId = sequence.order[sequence.index] || 'DONE';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 13px "Segoe UI", system-ui, sans-serif';
+  if (sequence.status === 'failed') {
+    ctx.fillStyle = CONFIG.SEQUENCE.FAIL_COLOR;
+    ctx.fillText('SEQUENCE RESET — ALIGN IN ORDER!', seqX, seqY);
+  } else if (sequence.status === 'success') {
+    ctx.fillStyle = CONFIG.PIN_LOCK.UNLOCKED_COLOR;
+    ctx.fillText('SEQUENCE COMPLETE — ALL PIN-LOCKS ACTUATED', seqX, seqY);
+  } else {
+    ctx.fillStyle = CONFIG.SEQUENCE.TARGET_COLOR;
+    ctx.fillText(
+      `SEQUENCE: ${sequence.order.join(' → ')}  |  NEXT: ${nextId}  (${sequence.timer.toFixed(1)}s)`,
+      seqX,
+      seqY
+    );
+  }
 }

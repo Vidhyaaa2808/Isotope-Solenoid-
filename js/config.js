@@ -58,4 +58,9 @@ export const CONFIG = {
     LOCKED_COLOR: '#ff9f43',
     UNLOCKED_COLOR: '#38ef7d',
   },
+  SEQUENCE: {
+    BEAT_WINDOW_SECONDS: 6.0,
+    TARGET_COLOR: '#ffd166',
+    FAIL_COLOR: '#ff5c5c',
+  },
 };

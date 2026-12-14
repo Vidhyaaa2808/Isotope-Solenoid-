@@ -41,5 +41,12 @@ export function createInitialState() {
     energy: CONFIG.ENERGY.MAX,
     maxEnergy: CONFIG.ENERGY.MAX,
     halfLife: CONFIG.ENERGY.HALF_LIFE_SECONDS,
+    sequence: {
+      order: ['S1', 'S2', 'S3', 'S4'],
+      index: 0,
+      timer: CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS,
+      status: 'active', // 'active' | 'success' | 'failed'
+      feedbackTimer: 0,
+    },
   };
 }

@@ -111,11 +111,58 @@ function updatePlungers(state, dt) {
     s.aligned = s.active && Math.abs(s.plungerPos - ALIGN_TARGET) <= ALIGN_TOLERANCE;
     if (s.aligned && !wasAligned) {
       state.energy = Math.min(state.maxEnergy, state.energy + CONFIG.ENERGY.ALIGN_RECHARGE);
-      const lock = state.pinLocks.find((p) => p.solenoidId === s.id);
-      if (lock && !lock.unlocked) {
-        lock.unlocked = true;
-        lock.pulseFlash = 1;
+      const { sequence } = state;
+      if (sequence.status !== 'success') {
+        const expectedId = sequence.order[sequence.index];
+        if (s.id === expectedId) {
+          const lock = state.pinLocks.find((p) => p.solenoidId === s.id);
+          if (lock && !lock.unlocked) {
+            lock.unlocked = true;
+            lock.pulseFlash = 1;
+          }
+          sequence.index += 1;
+          sequence.timer = CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
+          if (sequence.index >= sequence.order.length) {
+            sequence.status = 'success';
+          }
+        } else {
+          sequence.index = 0;
+          sequence.status = 'failed';
+          sequence.feedbackTimer = 1.2;
+          sequence.timer = CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
+          state.pinLocks.forEach((p) => {
+            p.unlocked = false;
+          });
+        }
       }
+    }
+  }
+}
+
+/**
+ * Updates rhythmic sequence beat timer and failure feedback.
+ */
+function updateSequence(state, dt) {
+  const { sequence } = state;
+  if (sequence.status === 'success') return;
+
+  if (sequence.feedbackTimer > 0) {
+    sequence.feedbackTimer = Math.max(0, sequence.feedbackTimer - dt);
+    if (sequence.feedbackTimer === 0) {
+      sequence.status = 'active';
+    }
+  }
+
+  if (sequence.index > 0 && sequence.status === 'active') {
+    sequence.timer -= dt;
+    if (sequence.timer <= 0) {
+      sequence.index = 0;
+      sequence.status = 'failed';
+      sequence.feedbackTimer = 1.2;
+      sequence.timer = CONFIG.SEQUENCE.BEAT_WINDOW_SECONDS;
+      state.pinLocks.forEach((p) => {
+        p.unlocked = false;
+      });
     }
   }
 }
@@ -159,5 +206,6 @@ export function update(state, input, dt) {
   updateSolenoids(state, input);
   updatePlungers(state, dt);
   updatePinLocks(state, dt);
+  updateSequence(state, dt);
   updateEnergy(state, dt);
 }
