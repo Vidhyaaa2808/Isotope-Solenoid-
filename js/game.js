@@ -13,7 +13,7 @@ function updatePlayer(state, input, dt) {
   if (input.keys.has('KeyA') || input.keys.has('ArrowLeft')) dx -= 1;
   if (input.keys.has('KeyD') || input.keys.has('ArrowRight')) dx += 1;
 
-  const friction = CONFIG.FRICTION.HIGH;
+  const friction = state.frictionMode === 'zero' ? CONFIG.FRICTION.ZERO : CONFIG.FRICTION.HIGH;
   const maxSpeed = CONFIG.PLAYER.SPEED * friction.SPEED_MULTIPLIER;
 
   if (dx !== 0 || dy !== 0) {
@@ -51,6 +51,18 @@ function updatePlayer(state, input, dt) {
 }
 
 let wasInteractPressed = false;
+let wasFrictionKeyPressed = false;
+
+/**
+ * Toggles between high-friction and zero-friction room states with KeyF.
+ */
+function updateFrictionToggle(state, input) {
+  const pressed = input.keys.has('KeyF');
+  if (pressed && !wasFrictionKeyPressed) {
+    state.frictionMode = state.frictionMode === 'high' ? 'zero' : 'high';
+  }
+  wasFrictionKeyPressed = pressed;
+}
 
 /**
  * Handles solenoid selection and activation via mouse click or nearby keyboard interaction.
@@ -213,6 +225,7 @@ function updateEnergy(state, dt) {
  * Main game logic update step.
  */
 export function update(state, input, dt) {
+  updateFrictionToggle(state, input);
   updatePlayer(state, input, dt);
   updateSolenoids(state, input);
   updatePlungers(state, dt);

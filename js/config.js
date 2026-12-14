@@ -70,5 +70,11 @@ export const CONFIG = {
       COLOR: '#ff9f43',
       LABEL: 'HIGH FRICTION',
     },
+    ZERO: {
+      SPEED_MULTIPLIER: 1.35,
+      DAMPING: 1.2,
+      COLOR: '#00e5ff',
+      LABEL: 'ZERO FRICTION',
+    },
   },
 };

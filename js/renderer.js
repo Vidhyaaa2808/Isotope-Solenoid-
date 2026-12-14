@@ -349,11 +349,11 @@ export function render(ctx, state) {
   );
 
   // Room friction state indicator
-  const frictionCfg = CONFIG.FRICTION.HIGH;
+  const frictionCfg = state.frictionMode === 'zero' ? CONFIG.FRICTION.ZERO : CONFIG.FRICTION.HIGH;
   ctx.fillStyle = frictionCfg.COLOR;
   ctx.font = 'bold 12px "Segoe UI", system-ui, sans-serif';
   ctx.fillText(
-    `STATE: ${frictionCfg.LABEL}`,
+    `STATE: ${frictionCfg.LABEL} [F]`,
     CONFIG.LAB.CHAMBER_PADDING + 14,
     CONFIG.LAB.CHAMBER_PADDING + 44
   );
